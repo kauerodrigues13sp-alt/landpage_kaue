@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monstruário de Perfumes</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Segoe+UI:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Variáveis para o Brilho Luxuoso */
+        :root {
+            --sparkle-color: rgb(253 244 215 / 35%);
+        }
+
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0d0d0d 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden; 
+        }
+
+        /* Seção do Topo (Hero) */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            min-height: 65vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        /* TÍTULO CINEMÁTICO EM 3D */
+        h1.title-cinematic {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 5.5rem;
+            line-height: 0.9;
+            perspective: 500px;
+            margin-bottom: 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            letter-spacing: 1px;
+        }
+
+        .word {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+            animation: show 0.01s forwards, pop-word 1.5s forwards;
+            animation-timing-function: cubic-bezier(0.14, 1.23, 0.33, 1.16);
+            opacity: 0;
+            transform: rotateX(120deg);
+            transform-origin: 50% 100%;
+        }
+
+        .word:nth-of-type(2) {
+            animation-delay: 1.2s; 
+            color: #d4af37;
+            position: relative;
+        }
+
+        /* ÍCONE DE PERFUME BORRIFANDO */
+        .perfume-spray-wrapper {
+            display: inline-block;
+            position: relative;
+            width: 70px;
+            height: 70px;
+            margin-left: 15px;
+            opacity: 0;
+            animation: show 0.5s forwards 2.4s;
+        }
+
+        .perfume-spray-wrapper::before {
+            content: "";
+            position: absolute;
+            bottom: 5px;
+            left: 10px;
+            width: 38px;
+            height: 38px;
+            border: 3px solid #d4af37;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        .perfume-spray-wrapper::after {
+            content: "";
+            position: absolute;
+            bottom: 43px;
+            left: 21px;
+            width: 16px;
+            height: 10px;
+            background-color: #d4af37;
+            border-radius: 3px 3px 0 0;
+        }
+
+        .pump-balloon {
+            position: absolute;
+            bottom: 12px;
+            left: 51px;
+            width: 18px;
+            height: 18px;
+            background-color: #b8952e;
+            border-radius: 50%;
+            border: 1px solid #d4af37;
+            animation: pump-squeeze 2s infinite ease-in-out 3s;
+        }
+
+        .pump-balloon::before {
+            content: "";
+            position: absolute;
+            top: 4px;
+            left: -6px;
+            width: 6px;
+            height: 2px;
+            background-color: #d4af37;
+        }
+
+        .mist-cloud {
+            position: absolute;
+            bottom: 46px;
+            left: -15px;
+            width: 30px;
+            height: 20px;
+            pointer-events: none;
+        }
+
+        .mist-cloud::before, .mist-cloud::after {
+            content: "";
+            position: absolute;
+            background: radial-gradient(circle, #fff6d4 0%, rgba(212, 175, 55, 0) 70%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: spray-out 2s infinite ease-out 3s;
+        }
+
+        .mist-cloud::before { width: 15px; height: 15px; top: 2px; left: 5px; }
+        .mist-cloud::after { width: 25px; height: 20px; top: -3px; left: -15px; animation-delay: 3.2s; }
+
+        @keyframes pop-word { to { transform: rotateX(0); } }
+        @keyframes show { to { opacity: 1; } }
+        
+        @keyframes pump-squeeze {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(0.85, 1) translateX(2px); }
+            30% { transform: scale(1); }
+        }
+
+        @keyframes spray-out {
+            0% { transform: scale(0.2) translateX(20px); opacity: 0; }
+            15% { opacity: 0.8; }
+            60% { transform: scale(1.3) translateX(-25px) translateY(-4px); opacity: 0.3; }
+            100% { transform: scale(1.6) translateX(-45px) translateY(-6px); opacity: 0; }
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            max-width: 600px;
+            color: #dcdcdc;
+            margin-bottom: 30px;
+            font-weight: 300;
+            opacity: 0;
+            animation: show 0.5s forwards 2.5s;
+        }
+
+        .btn-cta {
+            background-color: #d4af37;
+            color: #111;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: show 0.5s forwards 2.8s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-cta:hover { 
+            background-color: #b8952e;
+            box-shadow: 0 4px 25px rgba(212, 175, 55, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Seção Principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px 20px 20px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            text-align: center;
+            font-size: 2.4rem;
+            margin-bottom: 40px;
+            font-weight: 400;
+            position: relative;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background-color: #d4af37;
+            margin: 15px auto 0;
+            opacity: 0.7;
+        }
+
+        /* ESTRUTURA DO SLIDER DE IMAGENS CORRIGIDA */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 550px;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            background-color: #121212;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            margin-bottom: 40px;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            background-color: #121212; /* Garante fundo harmônico caso a imagem seja menor */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* AJUSTE CRUCIAL: Faz a imagem aparecer 100% inteira sem cortes */
+        }
+
+        /* Legenda com Efeito Glassmorphism (Vidro Fosco) */
+        .slide-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: calc(100% - 40px);
+            background: rgba(15, 15, 15, 0.75); /* Um pouco mais opaco para dar leitura sobre qualquer imagem */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #fff;
+            padding: 30px;
+            text-align: left;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 5;
+        }
+
+        .slide-caption h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.8rem;
+            color: #d4af37;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .slide-caption p {
+            color: #e0e0e0;
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        /* Indicadores em círculos (Bolinhas) */
+        .dots-container {
+            position: absolute;
+            bottom: 45px;
+            right: 45px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: #d4af37;
+            transform: scale(1.4);
+            box-shadow: 0 0 8px #d4af37;
+        }
+
+        /* SEÇÃO DE CARDS PREMIUM */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+            margin-bottom: 60px;
+        }
+
+        .premium-card {
+            position: relative;
+            height: 380px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            cursor: pointer;
+            background-color: #121212;
+        }
+
+        .card-image-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: #121212;
+        }
+
+        .card-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease-in-out;
+        }
+
+        .img-default {
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+        }
+
+        .img-hover {
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1;
+        }
+
+        .premium-card:hover .img-default {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.95);
+        }
+
+        .premium-card:hover .img-hover {
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+            transform: scale(1.05); 
+        }
+
+        .card-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 15px;
+            background: linear-gradient(transparent, rgba(10, 10, 10, 0.95));
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 3;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-info h4 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 4px;
+            transition: color 0.3s ease;
+        }
+
+        .premium-card:hover .card-info h4 {
+            color: #d4af37; 
+        }
+
+        .card-info p {
+            font-size: 0.8rem;
+            color: #b3b3b3;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        footer { 
+            background-color: #080808; 
+            color: #666; 
+            text-align: center; 
+            padding: 50px 20px; 
+            font-size: 0.9rem; 
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .social-medias {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            color: #b8952e;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .social-link:hover {
+            color: #ffffff;
+            transform: translateY(-3px);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.8), 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Responsividade */
+        @media screen and (max-width: 992px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .premium-card { height: 340px; }
+        }
+        @media screen and (max-width: 768px) {
+            h1.title-cinematic { font-size: 3.8rem; }
+            .slider-container { height: 450px; }
+            .slide-caption { padding: 20px; bottom: 15px; left: 15px; width: calc(100% - 30px); }
+            .dots-container { bottom: 35px; right: 35px; }
+            .perfume-spray-wrapper { width: 50px; height: 50px; margin-left: 10px; }
+            .perfume-spray-wrapper::before { width: 28px; height: 28px; bottom: 2px; }
+            .perfume-spray-wrapper::after { width: 12px; height: 8px; bottom: 30px; left: 18px; }
+            .pump-balloon { width: 14px; height: 14px; bottom: 7px; left: 40px; }
+            .mist-cloud { bottom: 33px; }
+        }
+        @media screen and (max-width: 576px) {
+            .cards-grid { grid-template-columns: 1fr; }
+            .premium-card { height: 380px; }
+        }
+        @media screen and (max-width: 480px) {
+            h1.title-cinematic { font-size: 2.5rem; }
+            .slider-container { height: 350px; }
+            p.subtitle { font-size: 1rem; }
+            .slide-caption h3 { font-size: 1.4rem; }
+            .slide-caption p { font-size: 0.85rem; }
+            .dots-container { right: 50%; transform: translateX(50%); bottom: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="title-cinematic">
+            <span class="word">Monstruário de</span> 
+            <span class="word">
+                Perfumes
+                <div class="perfume-spray-wrapper">
+                    <div class="pump-balloon"></div>
+                    <div class="mist-cloud"></div>
+                </div>
+            </span>
+        </h1>
+        <p class="subtitle">Descubra fragrâncias marcantes e essências exclusivas selecionadas para cada momento da sua vida.</p>
+        <a href="#mostruario" class="btn-cta">Explorar Coleção</a>
+    </header>
+
+   <main class="container" id="mostruario">
+        <h2 class="section-title">Destaques da Coleção</h2>
+        
+        <div class="slider-container" id="perfumeSlider">
+            <div class="slider-wrapper" id="sliderWrapper">
+                
+                <div class="slide">
+                    <img src="./imagem/kaue1.webp" alt="La Vie Est Belle">
+                    <div class="slide-caption">
+                        <h3>La Vie Est Belle</h3>
+                        <p>A elegância clássica floral com um toque marcante de baunilha e sofisticação.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="./imagem/kaue2.avif" alt="Jean Paul Gaultier Le Male">
+                    <div class="slide-caption">
+                        <h3>Le Male - Jean Paul Gaultier</h3>
+                        <p>Uma fragrância oriental amadeirada icônica e de forte personalidade masculina.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="./imagem/kaue3.jpg" alt="Natura Essencial">
+                    <div class="slide-caption">
+                        <h3>Natura Essencial</h3>
+                        <p>O power e a exuberância das madeiras nobres da perfumaria nacional profunda.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="./imagem/kaue4.jpg" alt="Duha Al Wataniah">
+                    <div class="slide-caption">
+                        <h3>Duha - Al Wataniah</h3>
+                        <p>O mistério e o luxo das especiarias e notas misteriosas da alta perfumaria árabe.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="./imagem/kaue5.jpg" alt="Linha Elysée O Boticário">
+                    <div class="slide-caption">
+                        <h3>Coleção Elysée</h3>
+                        <p>A riqueza de um Chipre marcante criado com os ingredientes mais nobres do mundo.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="./imagem/kaue6.avif" alt="Bleu de Chanel">
+                    <div class="slide-caption">
+                        <h3>Bleu de Chanel</h3>
+                        <p>Um elogio à liberdade masculina em uma fragrância aromática-amadeirada atemporal.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="./imagem/kaue7.avif" alt="Invictus Parfum">
+                    <div class="slide-caption">
+                        <h3>Invictus - Paco Rabanne</h3>
+                        <p>A essência da vitória em notas marinhas vibrantes e o calor do âmbar.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="./imagem/kaue8.avif" alt="Hugo Boss Bottled">
+                    <div class="slide-caption">
+                        <h3>Boss Bottled - Hugo Boss</h3>
+                        <p>Elegante, focado e contemporâneo, projetado com notas frescas de maçã e canela.</p>
+                    </div>
+                </div>
+
+            </div>
+            <div class="dots-container" id="sliderDots"></div>
+        </div>
+
+        <h2 class="section-title">Categorias de Luxo</h2>
+
+        <div class="cards-grid">
+            
+            <div class="premium-card">
+                <div class="card-image-container">
+                    <img src="./imagem/kaue1.webp" class="card-img img-default" alt="Fragrâncias Femininas">
+                    <img src="./imagem/kaue5.jpg" class="card-img img-hover" alt="Coleção Feminina Alternativa">
+                </div>
+                <div class="card-info">
+                    <h4>Pour Femme</h4>
+                    <p>Fragrâncias Femininas</p>
+                </div>
+            </div>
+
+            <div class="premium-card">
+                <div class="card-image-container">
+                    <img src="./imagem/kaue2.avif" class="card-img img-default" alt="Fragrâncias Masculinas">
+                    <img src="./imagem/kaue6.avif" class="card-img img-hover" alt="Coleção Masculina Alternativa">
+                </div>
+                <div class="card-info">
+                    <h4>Pour Homme</h4>
+                    <p>Fragrâncias Masculinas</p>
+                </div>
+            </div>
+
+            <div class="premium-card">
+                <div class="card-image-container">
+                    <img src="./imagem/kaue4.jpg" class="card-img img-default" alt="Importados Exclusivos">
+                    <img src="./imagem/kaue7.avif" class="card-img img-hover" alt="Alta Perfumaria Árabe">
+                </div>
+                <div class="card-info">
+                    <h4>Alta Perfumaria</h4>
+                    <p>Importados e Árabes</p>
+                </div>
+            </div>
+
+            <div class="premium-card">
+                <div class="card-image-container">
+                    <img src="./imagem/kaue3.jpg" class="card-img img-default" alt="Nacionais Premium">
+                    <img src="./imagem/kaue8.avif" class="card-img img-hover" alt="Essências Marcantes">
+                </div>
+                <div class="card-info">
+                    <h4>Linha Premium</h4>
+                    <p>Nacionais Marcantes</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="social-medias">
+            <a href="https://facebook.com" target="_blank" class="social-link">
+                <i class="fab fa-facebook-f"></i> Facebook
+            </a>
+            <a href="https://instagram.com" target="_blank" class="social-link">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="https://tiktok.com" target="_blank" class="social-link">
+                <i class="fab fa-tiktok"></i> TikTok
+            </a>
+            <a href="https://wa.me/seunumero" target="_blank" class="social-link">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+        </div>
+        <p>&copy; 2026 Monstruário de Perfumes. Todos os direitos reservados.</p>
+    </footer>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    <script>
+        const sliderContainer = document.getElementById('perfumeSlider');
+        const sliderWrapper = document.getElementById('sliderWrapper');
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('sliderDots');
+
+        let currentIndex = 0;
+        let autoPlayTimer;
+
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => changeToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateSliderPosition() {
+            sliderWrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach(d => d.classList.remove('active'));
+            dots[currentIndex].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateSliderPosition();
+        }
+
+        function changeToSlide(index) {
+            currentIndex = index;
+            updateSliderPosition();
+        }
+
+        function startAutoPlay() {
+            autoPlayTimer = setInterval(nextSlide, 3000);
+        }
+
+        function stopAutoPlay() {
+            clearInterval(autoPlayTimer);
+        }
+
+        sliderContainer.addEventListener('mouseenter', stopAutoPlay);
+        sliderContainer.addEventListener('mouseleave', startAutoPlay);
+
+        startAutoPlay();
+    </script>
+</body>
+</html>
